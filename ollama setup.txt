@@ -1,0 +1,35 @@
+Ollama Integration Guide for This Project
+=========================================
+
+1. Install Ollama
+-----------------
+- **Windows:** Download and run the installer from https://ollama.com/download
+- **macOS:** Run `brew install ollama`
+- **Linux:** Run `curl -fsSL https://ollama.com/install.sh | sh`
+
+2. Start the Ollama Service
+---------------------------
+Open a terminal and run:
+    ollama serve
+
+3. Pull the Required Model
+--------------------------
+For this project, Llama 3 is used. Pull it with:
+    ollama pull llama3
+
+4. Python Dependencies
+----------------------
+Install required Python packages:
+    pip install flask pillow pytesseract langchain_ollama mysql-connector-python
+
+5. How It Works in This Project
+-------------------------------
+- The Flask app uses `langchain_ollama` to connect to Ollama running locally.
+- When a user asks a question, the backend sends it to the Llama 3 model via Ollama's API.
+- Responses are returned to the user and stored in the database.
+
+6. Troubleshooting
+------------------
+- Make sure the Ollama service is running before starting the Flask app.
+- Ensure the model (`llama3`) is pulled and available.
+- By default, Ollama listens at `http://localhost:11434`.

@@ -1,0 +1,6 @@
+flask==3.0.2
+pytesseract==0.3.10
+Pillow==10.2.0
+langchain-ollama==0.0.3
+langchain-core==0.1.27
+mysql-connector-python==8.3.0 

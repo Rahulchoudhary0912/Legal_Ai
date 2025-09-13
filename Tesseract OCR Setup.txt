@@ -1,0 +1,69 @@
+
+### 🧠 Tesseract OCR Setup (for Windows Users)
+
+### 📌 What is Tesseract?
+
+**Tesseract** is an open-source Optical Character Recognition (OCR) engine that can extract text from images like scanned documents, photos, or screenshots.
+
+In this project, it is used to convert uploaded images into text so the AI can process the content.
+
+---
+
+### 🔽 How to Install Tesseract on Windows
+
+1. **Download the installer:**
+   Visit the official Tesseract OCR (UB Mannheim) GitHub page:
+   👉 [https://github.com/UB-Mannheim/tesseract/wiki](https://github.com/UB-Mannheim/tesseract/wiki)
+
+2. **Scroll to the "Download Tesseract at UB Mannheim" section.**
+
+3. **Download the latest `.exe` installer** (typically `tesseract-ocr-w64-setup-xxx.exe` for 64-bit systems).
+
+4. **Run the installer** and complete the installation using the default settings.
+
+---
+
+### 📁 Default Install Path
+
+After installation, Tesseract is typically located at:
+
+```
+C:\Program Files\Tesseract-OCR\tesseract.exe
+```
+
+If you chose a different location during installation, make sure to use that path in your code.
+
+---
+
+### 🛠️ Configure the Path in Your Python Code
+
+You must tell the `pytesseract` library where to find the Tesseract executable:
+
+```python
+import pytesseract
+
+# Set the path to tesseract.exe
+pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
+```
+
+---
+
+### ✅ Verify the Installation (Optional)
+
+Open **Command Prompt** and type:
+
+```
+tesseract -v
+```
+
+If it returns the version info, the installation was successful.
+
+---
+
+### 📚 Need Language Support?
+
+During installation, you can choose to install additional language data files (e.g., Hindi, German, etc.). If you skipped that, you can always download language packs from [Tesseract Language Data](https://github.com/tesseract-ocr/tessdata) and place them in the `tessdata` folder inside the installation directory.
+
+---
+
+

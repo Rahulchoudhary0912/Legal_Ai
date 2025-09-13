@@ -1,18 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <title>Chat-Bot</title>
-</head>
-<body>
-    <div class="container">
-        <h1>Chat-Bot</h1>
+{% extends 'base.html' %}
+{% block title %}Chat-Bot{% endblock %}
+{% block content %}
+    <h1>Chat-Bot</h1>
+    <div class="chat-container">
         <div id="chatWindow"></div>
-        <input type="text" id="userInput" placeholder="Type your message..." />
-        <button onclick="sendMessage()">Send</button>
+        <div class="chat-input-row">
+            <input type="text" id="userInput" placeholder="Type your message..." />
+            <button onclick="sendMessage()" class="action-btn">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+            <button onclick="startVoiceInput()" class="action-btn voice-btn" id="voiceBtn">
+                <i class="fas fa-microphone"></i>
+            </button>
+        </div>
     </div>
+    <h2 style="color: azure;">Chat History</h2>
+    
+<div class="chat-history">
+    {% if history %}
+        <ul>
+            {% for item in history %}
+                <li class="user">
+                    <strong>You:</strong> {{ item.question }}
+                    <small>{{ item.created_at }}</small>
+                </li>
+                <li class="ai">
+                    <strong>AI:</strong> {{ item.response }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p style="color: azure;">No history yet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}
+{% block scripts %}
     <script src="{{ url_for('static', filename='chatbot.js') }}"></script>
-</body>
-</html>
+{% endblock %}
